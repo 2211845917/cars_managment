@@ -9,7 +9,9 @@ Route::get('/', function () {
 });
 
 
-Route::get('cars', [CarsController::class,'index']);
+Route::get('cars', [CarsController::class,'index'])->name('cars');
 Route::get('addCars', [CarsController::class,'create'])->name('addCars');
-Route::post('store',[CarsController::class],'store')->name('store');
-
+Route::post('store',[CarsController::class,'store'])->name('store');
+Route::get('edit_cars/{id}', [CarsController::class,'edit'])->name('edit_cars');
+Route::put('update_cars/{id}', [CarsController::class,'update'])->name('update_cars');
+Route::get('delete_cars/{id}', [CarsController::class,'delete'])->name('delete_cars');
