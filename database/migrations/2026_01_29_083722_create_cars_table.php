@@ -24,7 +24,7 @@ return new class extends Migration
     
     $table->integer('mileage')->default(0);    // المسافة المقطوعة
     $table->string('color');           // اللون
-    $table->string('vin_number')->unique();    // رقم الهيكل
+    $table->string('vin_number');    // رقم الهيكل
     
     // حالة السيارة في المعرض
     $table->enum('status', ['available', 'sold', 'reserved'])->default('available'); 
