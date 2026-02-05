@@ -9,6 +9,20 @@ class car extends Model
     
 
 protected $table = 'cars';
-protected $fillable =['id','name','brand','model','year','purchase_price','selling_price','mileage','color','vin_number','status','type','description','created_at','updated_at'];
+protected $fillable = [
+        'name',
+        'brand',
+        'model',
+        'year',
+        'purchase_price',
+        'selling_price',
+        'mileage',
+        'color',
+        'vin_number',
+        'status',
+        'type',
+        'description',
+        'image' // حقل الصورة الجديد
+    ];
 
 }
