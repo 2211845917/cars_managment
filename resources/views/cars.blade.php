@@ -443,17 +443,20 @@ th {
 </a>
     </header>
 
-
-
-
-
     <main class="grid-container" id="carGrid">
 @if(isset($data) && !empty($data))
 @foreach($data as $info)
-         <div class="card" id="car-1">
+         <div class="card" id="car-{{ $info->id }}">
             <div class="image-container">
                 <div class="status-badge bg-showroom">{{$info->type}} </div>
-                <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=400" class="car-img" alt="Ferrari">
+          
+@if($info->image)
+                    <img src="{{ asset('storage/' . $info->image) }}" class="car-img" alt="{{ $info->brand }}">
+                @else
+                    <img src="https://via.placeholder.com/400x250?text=No+Image" class="car-img" alt="No Image">
+                @endif
+
+
             </div>
             <div class="card-content">
                 <h3> {{$info->brand}} </h3>
@@ -461,36 +464,29 @@ th {
                 <div class="price">${{$info->selling_price}}</div>
             </div>
             <div class="card-footer">
-                <button class="footer-btn btn-edit">تعديل</button>
-                <button class="footer-btn btn-sold" onclick="markAsSold('car-1')">تم البيع</button>
-                <button class="footer-btn btn-delete" onclick="deleteCar('car-1')">حذف</button>
+               <!-- <a href="{{ route('edit_cars', ['id' => $info->id]) }}"> <button class="footer-btn btn-edit">تعديل</button></a> -->
+<button class="footer-btn btn-edit" onclick="window.location='{{ route('edit_cars', $info->id) }}'">
+    تعديل
+</button>
+
+
+<button class="footer-btn btn-delete" onclick="window.location='{{ route('delete_cars', $info->id) }}'">
+    حذف
+</button>
+
+
+                <!-- <button class="footer-btn btn-sold" onclick="markAsSold('car-1')">تم البيع</button> -->
+
             </div>
         </div>
 @endforeach
   @endif
-   
 
-        <!-- <div class="card" id="car-2">
-            <div class="image-container">
-                <div class="status-badge bg-display">عرض خارجي</div>
-                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400" class="car-img" alt="Porsche">
-            </div>
-            <div class="card-content">
-                <h3>بورش 911 كاريرا</h3>
-                <p class="desc">Automatic | أسود ملكي</p>
-                <div class="price">$114,000</div>
-            </div>
-            <div class="card-footer">
-                <button class="footer-btn btn-edit">تعديل</button>
-                <button class="footer-btn btn-sold" onclick="markAsSold('car-2')">تم البيع</button>
-                <button class="footer-btn btn-delete" onclick="deleteCar('car-2')">حذف</button>
-            </div>
-        </div> -->
        
     </main>
       
 
-    <script>
+    <!-- <script>
         // وظيفة حذف السيارة
         function deleteCar(id) {
             if(confirm('هل أنت متأكد من حذف هذه السيارة؟')) {
@@ -506,7 +502,7 @@ th {
             car.classList.add('sold-out');
             alert('تم تحديث حالة السيارة إلى: مباعة');
         }
-    </script>
+    </script> -->
 </body>
 </html>
 
